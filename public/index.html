@@ -46,105 +46,171 @@
   <body class="page-with-glow">
     <div id="app">
       <section id="screen-0-preview" class="screen hero-screen">
-        <header class="hero-header">
-          <div class="brand-mark">
-            <span class="brand-icon">✶</span>
-            <span>Money DNA</span>
-          </div>
-        </header>
-
-        <div class="hero-main">
-          <div class="hero-content">
-            <p class="hero-pill">56 тверджень · 8 архетипів · 10 хвилин</p>
-            <h1 class="hero-title">
-              <span>Грошовий ДНК-профіль</span>
-              <span>для чесних фінансових рішень</span>
-            </h1>
-            <p class="hero-subtitle">
-              Зрозумій, які ролі керують твоїми грошима, де губиш дохід і що
-              варто підсилити, щоб вийти на новий рівень. Жодних складних формул
-              — лише твоя правда й алгоритм.
-            </p>
-            <div class="hero-actions">
-              <button class="btn-primary hero-start" data-start-test>
-                Пройти тест
-              </button>
-              <a href="#section-what" class="btn-secondary hero-start">
-                Дізнатися більше
-              </a>
-            </div>
-            <div class="cta-note hero-note">
-              <span>500+ проходжень</span>
-            </div>
-          </div>
+        <div class="hero-video-bg">
+          <video
+            src="./images/hero-video.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+          <div class="hero-video-gradient"></div>
         </div>
+        <div class="hero-overlay">
+          <header class="topbar">
+            <div class="brand-mark">
+              <span class="brand-icon">
+                <img src="./images/logo.png" alt="Money DNA logo" />
+              </span>
+              <span>Money DNA</span>
+            </div>
+          </header>
 
-        <div class="hero-panel">
-          <p class="panel-label">Що побачиш</p>
-          <ul class="panel-list">
-            <li>
-              <strong>Твій топ-3 архетипів</strong>
-              <span>Ядро, підтримуюча енергія та зона потенціалу.</span>
-            </li>
-            <li>
-              <strong>Карта тіней</strong>
-              <span>Де зливаєш гроші й як це виправити.</span>
-            </li>
-            <li>
-              <strong>План на 30 днів</strong>
-              <span>Дії, які одразу можна протестувати у фінансах.</span>
-            </li>
-          </ul>
-          <div class="panel-stat">
-            <span>56</span>
-            <p>інтуїтивних тверджень для чесної діагностики</p>
+          <div class="hero-shell">
+            <div class="hero-content">
+              <p class="hero-pill">Прозорий звіт · 8 архетипів · 10 хвилин</p>
+              <h1 class="hero-title">
+                <span>Грошовий ДНК-профіль</span>
+                <span>для чесних фінансових рішень</span>
+              </h1>
+              <p class="hero-subtitle">
+                Зрозумій, які ролі керують твоїми грошима, де губиш дохід і що
+                варто підсилити, щоб вийти на новий рівень. Жодних складних
+                формул — лише твоя правда й алгоритм.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-primary" data-start-test>
+                  Почати діагностику
+                </button>
+                <a href="#section-what" class="btn-secondary"
+                  >Подивитись деталі</a
+                >
+              </div>
+              <div class="hero-metrics">
+                <div class="metric-card">
+                  <span class="metric-label">Тверджень</span>
+                  <strong class="metric-value">56</strong>
+                  <p class="metric-note">Від 1 до 5 за відчуттями</p>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Архетипів</span>
+                  <strong class="metric-value">8</strong>
+                  <p class="metric-note">Фінансові ролі у чистому вигляді</p>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Час</span>
+                  <strong class="metric-value">≈10 хв</strong>
+                  <p class="metric-note">Прогрес зберігається локально</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <section class="archetype-grid">
           <h3>8 грошових архетипів</h3>
           <p>Кожна роль — про окрему енергію взаємодії з ресурсами.</p>
-          <div class="archetype-grid__cards">
-            <article>
-              <span>👑</span>
-              <strong>Король</strong>
-              <p>Стратегія, структура, довгострокова цінність.</p>
-            </article>
-            <article>
-              <span>🛡️</span>
-              <strong>Хранитель</strong>
-              <p>Безпека, резерви, стабілізація ризиків.</p>
-            </article>
-            <article>
-              <span>🤝</span>
-              <strong>Опікун</strong>
-              <p>Тепло, підтримка, монетизація турботи.</p>
-            </article>
-            <article>
-              <span>💞</span>
-              <strong>Коханець</strong>
-              <p>Насолода, естетика, магнітний стан.</p>
-            </article>
-            <article>
-              <span>✨</span>
-              <strong>Маг</strong>
-              <p>Інтуїція, ідеї, трансформаційні продукти.</p>
-            </article>
-            <article>
-              <span>🔥</span>
-              <strong>Бунтар</strong>
-              <p>Свобода, ризик, проривні сценарії.</p>
-            </article>
-            <article>
-              <span>🌟</span>
-              <strong>Герой</strong>
-              <p>Присутність, публічність, вплив.</p>
-            </article>
-            <article>
-              <span>🌿</span>
-              <strong>Об’єднувач</strong>
-              <p>Ком’юніті, довіра, партнерства.</p>
-            </article>
+          <div class="archetype-marquee">
+            <div class="archetype-grid__cards">
+              <article>
+                <div class="archetype-title">
+                  <span>👑</span><strong>Король</strong>
+                </div>
+                <p>Стратегія, структура, довгострокова цінність.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🛡️</span><strong>Хранитель</strong>
+                </div>
+                <p>Безпека, резерви, стабілізація ризиків.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🤝</span><strong>Опікун</strong>
+                </div>
+                <p>Тепло, підтримка, монетизація турботи.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>💞</span><strong>Коханець</strong>
+                </div>
+                <p>Насолода, естетика, магнітний стан.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>✨</span><strong>Маг</strong>
+                </div>
+                <p>Інтуїція, ідеї, трансформаційні продукти.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🔥</span><strong>Бунтар</strong>
+                </div>
+                <p>Свобода, ризик, проривні сценарії.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🌟</span><strong>Герой</strong>
+                </div>
+                <p>Присутність, публічність, вплив.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🌿</span><strong>Об’єднувач</strong>
+                </div>
+                <p>Ком’юніті, довіра, партнерства.</p>
+              </article>
+            </div>
+            <div class="archetype-grid__cards" aria-hidden="true">
+              <article>
+                <div class="archetype-title">
+                  <span>👑</span><strong>Король</strong>
+                </div>
+                <p>Стратегія, структура, довгострокова цінність.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🛡️</span><strong>Хранитель</strong>
+                </div>
+                <p>Безпека, резерви, стабілізація ризиків.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🤝</span><strong>Опікун</strong>
+                </div>
+                <p>Тепло, підтримка, монетизація турботи.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>💞</span><strong>Коханець</strong>
+                </div>
+                <p>Насолода, естетика, магнітний стан.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>✨</span><strong>Маг</strong>
+                </div>
+                <p>Інтуїція, ідеї, трансформаційні продукти.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🔥</span><strong>Бунтар</strong>
+                </div>
+                <p>Свобода, ризик, проривні сценарії.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🌟</span><strong>Герой</strong>
+                </div>
+                <p>Присутність, публічність, вплив.</p>
+              </article>
+              <article>
+                <div class="archetype-title">
+                  <span>🌿</span><strong>Об’єднувач</strong>
+                </div>
+                <p>Ком’юніті, довіра, партнерства.</p>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -325,7 +391,6 @@
 
         <section id="section-cta" class="promo-section cta-section">
           <div class="section-heading">
-            <p class="section-eyebrow">Заклик до дії</p>
             <h2>Готовий/готова побачити свій Грошовий ДНК-профіль?</h2>
             <p class="section-intro">
               56 тверджень, 10 хвилин, чесні відповіді — і ти побачиш те, що
@@ -361,18 +426,29 @@
       </section>
 
       <section id="screen-1-instructions" class="screen hidden">
-        <h2>Як проходити тест</h2>
-        <ol>
-          <li>
-            Відповідай чесно — немає правильних чи неправильних варіантів.
-          </li>
-          <li>Обирай реакцію від 1 до 5 для кожного твердження.</li>
-          <li>
-            У будь-який момент можна поставити тест на паузу — прогрес
-            збережеться.
-          </li>
-        </ol>
-        <button id="btn-instructions-next" class="btn-primary">Далі</button>
+        <h2 class="instructions-title">Як проходити тест</h2>
+        <div class="instructions-layout">
+          <div class="instructions-text">
+            <ol>
+              <li>
+                Відповідай чесно — немає правильних чи неправильних варіантів.
+              </li>
+              <li>Обирай реакцію від 1 до 5 для кожного твердження.</li>
+              <li>
+                У будь-який момент можна поставити тест на паузу — прогрес
+                збережеться.
+              </li>
+            </ol>
+            <button id="btn-instructions-next" class="btn-primary">Далі</button>
+          </div>
+          <div class="instructions-media">
+            <img
+              src="./images/money-photo.png"
+              alt="Грошовий ДНК — візуальний стиль"
+              loading="lazy"
+            />
+          </div>
+        </div>
       </section>
 
       <section id="screen-1-1-user-data" class="screen hidden">
