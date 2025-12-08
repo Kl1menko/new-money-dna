@@ -20,6 +20,19 @@ const ARCHETYPE_COLORS = {
   unifier: "#38bdf8"
 };
 
+const RADAR_COLORS = {
+  backgroundStart: "#0b1626",
+  backgroundEnd: "#0f2336",
+  gridLight: "rgba(255, 255, 255, 0.05)",
+  gridDark: "rgba(255, 255, 255, 0.09)",
+  axis: "rgba(255, 255, 255, 0.18)",
+  label: "#d5e7ff",
+  polygonFill: "rgba(37, 224, 167, 0.18)",
+  polygonStroke: "#25e0a7",
+  pointFill: "#11c391",
+  pointStroke: "#0b1626"
+};
+
 const SAMPLE_SCORES = {
   king: 18,
   caregiver: 24,
@@ -125,6 +138,15 @@ function wireButtons() {
   document.querySelectorAll("[data-start-test]").forEach((btn) => {
     btn.addEventListener("click", () => showScreen("screen-1-instructions"));
   });
+
+  const demoResultsBtn = document.getElementById("btn-demo-results");
+  if (demoResultsBtn) {
+    demoResultsBtn.addEventListener("click", () => {
+      showDemoSummary();
+      showScreen("screen-3-summary");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   const viewAnswersBtn = document.getElementById("btn-view-answers");
   if (viewAnswersBtn) {
@@ -538,7 +560,7 @@ function renderResultHero(top) {
     .join("");
 
   chartEl.innerHTML = `
-    <canvas id="radar-chart" width="420" height="420"></canvas>
+    <canvas id="radar-chart" width="640" height="640"></canvas>
     <ul class="chart-legend">${legend}</ul>
   `;
   const radarCanvas = document.getElementById("radar-chart");
@@ -699,19 +721,25 @@ function renderDominantDeepDive(archetypeData) {
 function drawRadarChart(canvas, labels, values, maxScore) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  const width = canvas.width;
-  const height = canvas.height;
+  const dpr = window.devicePixelRatio || 1;
+  const displayWidth = canvas.clientWidth || canvas.width;
+  const displayHeight = canvas.clientHeight || canvas.height;
+  canvas.width = displayWidth * dpr;
+  canvas.height = displayHeight * dpr;
+  ctx.scale(dpr, dpr);
+  const width = displayWidth;
+  const height = displayHeight;
   const centerX = width / 2;
   const centerY = height / 2;
-  const padding = 110;
+  const padding = Math.min(Math.max(Math.min(width, height) * 0.2, 90), 150);
   const radius = Math.min(width, height) / 2 - padding;
   const axes = labels.length;
   const levels = 5;
 
   ctx.clearRect(0, 0, width, height);
   const bgGradient = ctx.createLinearGradient(0, 0, width, height);
-  bgGradient.addColorStop(0, "#ffffff");
-  bgGradient.addColorStop(1, "#eef3ff");
+  bgGradient.addColorStop(0, RADAR_COLORS.backgroundStart);
+  bgGradient.addColorStop(1, RADAR_COLORS.backgroundEnd);
   ctx.fillStyle = bgGradient;
   ctx.fillRect(0, 0, width, height);
   ctx.save();
@@ -728,9 +756,9 @@ function drawRadarChart(canvas, labels, values, maxScore) {
       else ctx.lineTo(x, y);
     }
     ctx.closePath();
-    ctx.fillStyle = level % 2 === 0 ? "rgba(10, 132, 255, 0.08)" : "rgba(255, 214, 10, 0.06)";
+    ctx.fillStyle = level % 2 === 0 ? RADAR_COLORS.gridDark : RADAR_COLORS.gridLight;
     ctx.fill();
-    ctx.strokeStyle = "rgba(5, 6, 26, 0.08)";
+    ctx.strokeStyle = RADAR_COLORS.axis;
     ctx.stroke();
   }
 
@@ -741,7 +769,7 @@ function drawRadarChart(canvas, labels, values, maxScore) {
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(x, y);
-    ctx.strokeStyle = "rgba(5, 6, 26, 0.12)";
+    ctx.strokeStyle = RADAR_COLORS.axis;
     ctx.stroke();
 
     const labelDistance = Math.min(radius + 10, Math.min(width, height) / 2 - 10);
@@ -751,8 +779,8 @@ function drawRadarChart(canvas, labels, values, maxScore) {
 
     ctx.save();
     ctx.translate(labelX, labelY);
-    ctx.fillStyle = "#1f2342";
-    ctx.font = "12px 'Space Grotesk', 'Inter', sans-serif";
+    ctx.fillStyle = RADAR_COLORS.label;
+    ctx.font = "13px 'Space Grotesk', 'Inter', sans-serif";
     ctx.textAlign = labelX > 0 ? "left" : labelX < 0 ? "right" : "center";
     ctx.textBaseline = labelY > 8 ? "top" : labelY < -8 ? "bottom" : "middle";
     ctx.fillText(text, 0, 0);
@@ -770,10 +798,10 @@ function drawRadarChart(canvas, labels, values, maxScore) {
     else ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = "rgba(10, 132, 255, 0.2)";
+  ctx.fillStyle = RADAR_COLORS.polygonFill;
   ctx.fill();
-  ctx.strokeStyle = "#0a84ff";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = RADAR_COLORS.polygonStroke;
+  ctx.lineWidth = 2.2;
   ctx.stroke();
 
   values.forEach((val, index) => {
@@ -784,9 +812,9 @@ function drawRadarChart(canvas, labels, values, maxScore) {
     const y = Math.sin(angle) * r;
     ctx.beginPath();
     ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#ff9f0a";
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.2;
+    ctx.fillStyle = RADAR_COLORS.pointFill;
+    ctx.strokeStyle = RADAR_COLORS.pointStroke;
+    ctx.lineWidth = 1.8;
     ctx.stroke();
     ctx.fill();
   });
